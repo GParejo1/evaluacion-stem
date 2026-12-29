@@ -513,8 +513,9 @@
     </style>
 </head>
 <body>
+    <div style="background:#fff7d6;color:#5a4500;padding:10px 16px;text-align:center;font:14px/1.4 system-ui,sans-serif;border-bottom:1px solid #f0d77a">Versión de demostración: las respuestas se guardan solo en este navegador y no se envían a ningún servidor. Usa datos ficticios.</div>
     <div class="admin-login">
-        <button class="admin-btn" onclick="showAdminLogin()">🔐 Administrador</button>
+        <button class="admin-btn" onclick="goToSection('admin'); loadAdminData();">📊 Panel (demo)</button>
     </div>
 
     <div id="admin-modal" class="modal">
@@ -573,8 +574,8 @@
                         
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="identificacion">Número de Identificación *</label>
-                                <input type="text" id="identificacion" required placeholder="Ej: 1234567890">
+                                <label for="identificacion">Número de Identificación</label>
+                                <input type="text" id="identificacion" placeholder="Opcional: no escribas un número real">
                             </div>
                             <div class="form-group">
                                 <label for="grado">Grado que Orienta *</label>
@@ -662,7 +663,6 @@
                     </select>
                     <button class="btn" onclick="downloadAllResults()">📥 Descargar Excel</button>
                     <button class="btn" onclick="generatePDFReport()">📄 Generar PDF</button>
-                    <button class="btn btn-secondary" onclick="sendToGoogleSheets()">📊 Enviar a Google Sheets</button>
                     <button class="btn" onclick="clearAllData()" style="background: #dc3545;">🗑️ Borrar Todos los Datos</button>
                 </div>
 
@@ -727,8 +727,9 @@
     </div>
 
     <script>
-        const ADMIN_PASSWORD = "STEM2025";
-        const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzUrwpqIINSpADqwihgG9u1NDj4zLc5oTuaTlEu8J5IM49P3lZF0AuQP5QOT3DrgudnkQ/exec";
+        // Versión pública de demostración: sin contraseña ni envío de datos a servidores.
+        const ADMIN_PASSWORD = null;
+        const GOOGLE_SHEETS_URL = "";
         
         let teacherInfo = {};
         let knowledgeAnswers = {};
